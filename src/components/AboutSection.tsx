@@ -14,7 +14,7 @@ export function AboutSection() {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.05 }}
           transition={{ duration: 0.45 }}
           className="grid gap-12 lg:grid-cols-12 lg:items-start"
         >
@@ -74,7 +74,7 @@ export function AboutSection() {
                   key={pillar.title}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ once: true, amount: 0.05 }}
                   transition={{ duration: 0.35, delay: index * 0.06 }}
                   className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-colors hover:border-sky-500/40 dark:border-slate-800 dark:bg-[#0F172A]/80 dark:hover:border-sky-400/35"
                 >

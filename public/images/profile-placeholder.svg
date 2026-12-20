@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none" role="img" aria-label="Profile image placeholder for Imran Uddin">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#070B14"/>
+    </linearGradient>
+    <radialGradient id="studioGlow" cx="50%" cy="32%" r="58%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#1D4ED8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="figureFill" x1="200" y1="88" x2="200" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="120" y1="85" x2="280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.1"/>
+    </linearGradient>
+    <pattern id="subtleGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Studio backdrop -->
+  <rect width="400" height="400" fill="url(#bgGrad)"/>
+  <rect width="400" height="400" fill="url(#subtleGrid)"/>
+  <rect width="400" height="400" fill="url(#studioGlow)"/>
+
+  <!-- Head & shoulders executive portrait silhouette -->
+  <circle cx="200" cy="146" r="56" fill="url(#figureFill)" stroke="url(#rimStroke)" stroke-width="2.5"/>
+
+  <!-- Collar & suit jacket silhouette -->
+  <path
+    d="M72 400C72 311 124 252 200 252C276 252 328 311 328 400H72Z"
+    fill="url(#figureFill)"
+    stroke="url(#rimStroke)"
+    stroke-width="2.5"
+  />
+
+  <!-- Crisp shirt V-collar & tie accent -->
+  <path d="M168 256L200 324L232 256" fill="#0F172A" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M194 274L200 324L206 274L200 264L194 274Z" fill="#38BDF8" fill-opacity="0.72"/>
+
+  <!-- Subtle corner framing reticles -->
+  <path d="M22 44V24H42" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M358 24H378V44" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M22 356V376H42" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  <path d="M358 376H378V356" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>

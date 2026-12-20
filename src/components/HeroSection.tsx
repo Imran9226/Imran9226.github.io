@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -10,13 +11,13 @@ import {
   Network,
   Server,
   ShieldCheck,
-  UserRound,
 } from 'lucide-react';
-import { CONTACT_DETAILS, SITE_META } from '../data/portfolio';
+import { CONTACT_DETAILS, SITE_META, type SocialLinkItem } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 interface HeroSectionProps {
   onDownloadResume: () => void;
+  onPendingSocial: (social: SocialLinkItem) => void;
 }
 
 const INFRA_DOMAINS = [
@@ -42,7 +43,12 @@ const INFRA_DOMAINS = [
   },
 ];
 
-export function HeroSection({ onDownloadResume }: HeroSectionProps) {
+export function HeroSection({ onDownloadResume, onPendingSocial }: HeroSectionProps) {
+  const [imageFailed, setImageFailed] = useState(false);
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const profileImageUrl = `${normalizedBase}${SITE_META.profileImagePath}`;
+
   return (
     <section
       id="top"
@@ -119,7 +125,7 @@ export function HeroSection({ onDownloadResume }: HeroSectionProps) {
               </a>
             </div>
 
-            {/* Social profiles (placeholder state preserved accurately) */}
+            {/* Social profiles */}
             <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-slate-200/80 pt-6 dark:border-slate-800/80">
               <span className="text-xs font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
                 Profiles
@@ -134,26 +140,24 @@ export function HeroSection({ onDownloadResume }: HeroSectionProps) {
                         href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-sky-500/40 hover:text-sky-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-500/40 dark:hover:text-sky-400"
+                        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-sky-500/40 hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-500/40 dark:hover:text-sky-400"
                       >
-                        <Icon className="h-3.5 w-3.5" />
+                        <Icon className="h-3.5 w-3.5 text-sky-500" />
                         <span>{social.label}</span>
                       </a>
                     );
                   }
                   return (
-                    <a
+                    <button
                       key={social.id}
-                      href="#contact"
-                      title={`${social.label} profile URL not yet added (${social.placeholder})`}
-                      className="inline-flex items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-white/70 px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-sky-500/50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-400 dark:hover:border-sky-500/40 dark:hover:text-slate-200"
+                      type="button"
+                      onClick={() => onPendingSocial(social)}
+                      aria-label={`${social.label} profile`}
+                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-sky-500/40 hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-sky-500/40 dark:hover:text-sky-400"
                     >
                       <Icon className="h-3.5 w-3.5 text-sky-500" />
                       <span>{social.label}</span>
-                      <span className="font-mono text-[10px] text-slate-400 dark:text-slate-500">
-                        {social.placeholder}
-                      </span>
-                    </a>
+                    </button>
                   );
                 })}
               </div>
@@ -168,17 +172,27 @@ export function HeroSection({ onDownloadResume }: HeroSectionProps) {
             className="lg:col-span-5"
           >
             <div className="rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-xl shadow-slate-200/40 backdrop-blur-md dark:border-slate-800 dark:bg-[#0D1526]/95 dark:shadow-black/40">
-              {/* Profile image placeholder & identity header */}
+              {/* Profile image & identity header */}
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <div
-                  role="img"
-                  aria-label="Profile image placeholder for Imran Uddin, IT Support Engineer"
-                  className="relative flex h-28 w-28 shrink-0 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-gradient-to-br from-slate-100 to-slate-200/70 text-center dark:border-slate-700 dark:from-slate-800/80 dark:to-slate-900"
-                >
-                  <UserRound className="h-9 w-9 text-slate-500 dark:text-slate-400" />
-                  <span className="mt-1.5 font-mono text-[10px] font-medium text-slate-500 dark:text-slate-400">
-                    PHOTO SLOT
-                  </span>
+                <div className="relative aspect-square h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900 shadow-md ring-2 ring-sky-500/15 dark:border-slate-700/80 sm:h-28 sm:w-28">
+                  {!imageFailed ? (
+                    <img
+                      src={profileImageUrl}
+                      alt={`${SITE_META.name}, ${SITE_META.shortRole}`}
+                      loading="eager"
+                      decoding="async"
+                      onError={() => setImageFailed(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <div
+                      role="img"
+                      aria-label={`${SITE_META.name} portrait monogram`}
+                      className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800 to-slate-950 text-xl font-bold tracking-tight text-sky-400"
+                    >
+                      IU
+                    </div>
+                  )}
                 </div>
 
                 <div className="min-w-0">

@@ -1,8 +1,22 @@
+/**
+ * Personal & Asset Configuration
+ * Update these fields with your real URLs, contact details, photo path, and CV PDF path.
+ * Leave empty ('') for fields not yet configured — never fabricate URLs or personal details.
+ */
+export const PROFILE_CONFIG = {
+  profileImagePath: 'images/imran-uddin.jpg',
+  cvFilePath: 'Imran_Uddin_CV.pdf',
+  email: 'Imranuddin226@gmail.com',
+  phone: '01321137113',
+  linkedinUrl: 'https://www.linkedin.com/in/imran-uddin-99845613a/',
+  githubUrl: '',
+} as const;
+
 export interface SocialLinkItem {
   id: 'linkedin' | 'github';
   label: string;
-  href: string | null;
-  placeholder: string;
+  href: string;
+  configKey: 'linkedinUrl' | 'githubUrl';
 }
 
 export interface ExperienceItem {
@@ -66,7 +80,8 @@ export const SITE_META = {
   title: 'IT Support Engineer | IT Infrastructure & Network Support',
   shortRole: 'IT Support Engineer',
   location: 'Dhaka, Bangladesh',
-  cvPath: 'Imran_Uddin_CV.pdf',
+  profileImagePath: PROFILE_CONFIG.profileImagePath,
+  cvPath: PROFILE_CONFIG.cvFilePath,
   availabilityText: 'Availability: Confirm via direct inquiry',
   heroHeading: 'Keeping IT Infrastructure Reliable, Secure & Connected.',
   heroSubheading:
@@ -76,22 +91,20 @@ export const SITE_META = {
 export const CONTACT_DETAILS = {
   name: 'Imran Uddin',
   location: 'Dhaka, Bangladesh',
-  email: null as string | null,
-  emailPlaceholder: '[ADD EMAIL]',
-  phone: null as string | null,
-  phonePlaceholder: '[ADD PHONE]',
+  email: PROFILE_CONFIG.email.trim(),
+  phone: PROFILE_CONFIG.phone.trim(),
   socialLinks: [
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      href: null,
-      placeholder: '[ADD LINK]',
+      href: PROFILE_CONFIG.linkedinUrl.trim(),
+      configKey: 'linkedinUrl',
     },
     {
       id: 'github',
       label: 'GitHub',
-      href: null,
-      placeholder: '[ADD LINK]',
+      href: PROFILE_CONFIG.githubUrl.trim(),
+      configKey: 'githubUrl',
     },
   ] satisfies SocialLinkItem[],
 };

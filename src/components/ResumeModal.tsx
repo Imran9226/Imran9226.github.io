@@ -49,33 +49,40 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           id="resume-modal-title"
           className="mt-4 text-lg font-bold text-slate-900 dark:text-white"
         >
-          Resume PDF Not Attached Yet
+          Resume PDF Not Available Yet
         </h3>
 
         <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          In accordance with portfolio accuracy guidelines, no placeholder or fabricated resume PDF has been generated.
+          The downloadable PDF copy (<code className="font-mono text-xs">{SITE_META.cvPath}</code>) has not been attached yet. Please reach out through the Contact section to request a copy directly.
         </p>
 
         <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300">
           <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
             <FolderOpen className="h-4 w-4 text-sky-500" />
-            <span>Where to place your real CV:</span>
+            <span>For Portfolio Owner:</span>
           </p>
           <p className="mt-1.5 font-mono text-[11px] text-sky-700 dark:text-sky-300">
             public/{SITE_META.cvPath}
           </p>
           <p className="mt-1.5 text-slate-500 dark:text-slate-400">
-            Once you add the PDF file at that path, clicking Download Resume will immediately download it.
+            Add your PDF file at this path to enable automatic download from every Resume button.
           </p>
         </div>
 
-        <div className="mt-6 flex justify-end">
+        <div className="mt-6 flex flex-wrap justify-end gap-2.5">
+          <a
+            href="#contact"
+            onClick={onClose}
+            className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            Contact Imran
+          </a>
           <button
             type="button"
             onClick={onClose}
             className="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
-            Got it
+            Close
           </button>
         </div>
       </div>

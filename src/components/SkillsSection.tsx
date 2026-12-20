@@ -40,7 +40,7 @@ export function SkillsSection() {
                 key={category.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.35, delay: index * 0.05 }}
                 whileHover={{ y: -3 }}
                 className="group flex flex-col rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-all hover:border-sky-500/40 hover:bg-white hover:shadow-lg hover:shadow-slate-200/40 dark:border-slate-800 dark:bg-[#0F172A]/85 dark:hover:border-sky-400/40 dark:hover:bg-[#111B33] dark:hover:shadow-black/30"

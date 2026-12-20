@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
+import { Info, X } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -12,7 +13,7 @@ import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { ResumeModal } from './components/ResumeModal';
 import { NotFoundPage } from './components/NotFoundPage';
-import { SITE_META } from './data/portfolio';
+import { SITE_META, type SocialLinkItem } from './data/portfolio';
 
 type Theme = 'dark' | 'light';
 
@@ -44,6 +45,7 @@ export default function App() {
   });
 
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
+  const [socialNotice, setSocialNotice] = useState<SocialLinkItem | null>(null);
   const [isNotFound, setIsNotFound] = useState<boolean>(() => !isHomePath(window.location.pathname));
 
   useEffect(() => {
@@ -74,15 +76,31 @@ export default function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
+  useEffect(() => {
+    if (!socialNotice) return;
+    const timer = window.setTimeout(() => setSocialNotice(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [socialNotice]);
+
+  const handlePendingSocial = useCallback((social: SocialLinkItem) => {
+    setSocialNotice(social);
+  }, []);
+
   const handleDownloadResume = useCallback(async () => {
     const base = import.meta.env.BASE_URL || '/';
     const cleanBase = base.endsWith('/') ? base : `${base}/`;
     const pdfUrl = `${cleanBase}${SITE_META.cvPath}`;
 
     try {
-      const response = await fetch(pdfUrl, { method: 'HEAD' });
-      const contentType = response.headers.get('content-type') || '';
-      if (response.ok && contentType.toLowerCase().includes('application/pdf')) {
+      let response = await fetch(pdfUrl, { method: 'HEAD' });
+      if (response.status === 405) {
+        response = await fetch(pdfUrl, { method: 'GET' });
+      }
+      const contentType = (response.headers.get('content-type') || '').toLowerCase();
+      if (
+        response.ok &&
+        (contentType.includes('application/pdf') || contentType.includes('application/octet-stream'))
+      ) {
         const link = document.createElement('a');
         link.href = pdfUrl;
         link.download = SITE_META.cvPath;
@@ -129,18 +147,51 @@ export default function App() {
         />
 
         <main id="main-content">
-          <HeroSection onDownloadResume={handleDownloadResume} />
+          <HeroSection
+            onDownloadResume={handleDownloadResume}
+            onPendingSocial={handlePendingSocial}
+          />
           <AboutSection />
           <ExperienceSection />
           <SkillsSection />
           <ProjectsSection />
           <EducationSection />
-          <ContactSection onDownloadResume={handleDownloadResume} />
+          <ContactSection
+            onDownloadResume={handleDownloadResume}
+            onPendingSocial={handlePendingSocial}
+          />
         </main>
 
-        <Footer />
+        <Footer onPendingSocial={handlePendingSocial} />
         <BackToTop />
         <ResumeModal open={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
+
+        {socialNotice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed right-5 bottom-20 z-50 flex max-w-sm items-start gap-3 rounded-2xl border border-slate-200 bg-white/95 p-4 text-xs text-slate-700 shadow-xl backdrop-blur-md dark:border-slate-700 dark:bg-[#0D1526]/95 dark:text-slate-200"
+          >
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold text-slate-900 dark:text-white">
+                {socialNotice.label} URL Not Linked Yet
+              </p>
+              <p className="mt-1 leading-relaxed text-slate-600 dark:text-slate-400">
+                Set <code className="font-mono text-[11px]">PROFILE_CONFIG.{socialNotice.configKey}</code> in{' '}
+                <code className="font-mono text-[11px]">src/data/portfolio.ts</code> to activate this button.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSocialNotice(null)}
+              aria-label="Dismiss notification"
+              className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
     </MotionConfig>
   );

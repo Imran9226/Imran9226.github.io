@@ -1,8 +1,12 @@
 import { MapPin } from 'lucide-react';
-import { CONTACT_DETAILS, NAV_LINKS, SITE_META } from '../data/portfolio';
+import { CONTACT_DETAILS, NAV_LINKS, SITE_META, type SocialLinkItem } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
-export function Footer() {
+interface FooterProps {
+  onPendingSocial: (social: SocialLinkItem) => void;
+}
+
+export function Footer({ onPendingSocial }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -58,16 +62,16 @@ export function Footer() {
                 );
               }
               return (
-                <a
+                <button
                   key={social.id}
-                  href="#contact"
-                  title={`${social.label} (${social.placeholder})`}
-                  aria-label={`${social.label} placeholder`}
-                  className="flex h-9 items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-2.5 text-xs text-slate-500 transition-colors hover:border-sky-500/40 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:text-white"
+                  type="button"
+                  onClick={() => onPendingSocial(social)}
+                  title={social.label}
+                  aria-label={`${social.label} profile`}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-sky-500/40 hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-800 dark:text-slate-400 dark:hover:border-sky-400/40 dark:hover:text-sky-400"
                 >
-                  <Icon className="h-3.5 w-3.5 text-sky-500" />
-                  <span className="font-mono text-[10px]">{social.placeholder}</span>
-                </a>
+                  <Icon className="h-4 w-4" />
+                </button>
               );
             })}
           </div>

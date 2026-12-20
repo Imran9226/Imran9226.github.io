@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Personal IT professional portfolio website for Imran Uddin (IT Support Engineer | IT Infrastructure & Network Support)",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

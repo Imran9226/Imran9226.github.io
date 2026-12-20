@@ -11,11 +11,12 @@ import {
   Send,
   User,
 } from 'lucide-react';
-import { CONTACT_DETAILS } from '../data/portfolio';
+import { CONTACT_DETAILS, type SocialLinkItem } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 interface ContactSectionProps {
   onDownloadResume: () => void;
+  onPendingSocial: (social: SocialLinkItem) => void;
 }
 
 interface FormState {
@@ -38,7 +39,7 @@ const INITIAL_FORM: FormState = {
   message: '',
 };
 
-export function ContactSection({ onDownloadResume }: ContactSectionProps) {
+export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSectionProps) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>({ type: 'idle' });
@@ -133,7 +134,7 @@ export function ContactSection({ onDownloadResume }: ContactSectionProps) {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.4 }}
             className="space-y-6 lg:col-span-5"
           >
@@ -142,11 +143,7 @@ export function ContactSection({ onDownloadResume }: ContactSectionProps) {
                 Contact Information
               </h3>
               <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
-                Placeholder values marked in brackets can be updated in{' '}
-                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] dark:bg-slate-800">
-                  src/data/portfolio.ts
-                </code>
-                .
+                Direct contact channels and professional profiles.
               </p>
 
               <dl className="mt-6 space-y-4">
@@ -195,8 +192,8 @@ export function ContactSection({ onDownloadResume }: ContactSectionProps) {
                           {CONTACT_DETAILS.email}
                         </a>
                       ) : (
-                        <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                          {CONTACT_DETAILS.emailPlaceholder}
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                          Available upon direct inquiry
                         </span>
                       )}
                     </dd>
@@ -220,8 +217,8 @@ export function ContactSection({ onDownloadResume }: ContactSectionProps) {
                           {CONTACT_DETAILS.phone}
                         </a>
                       ) : (
-                        <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                          {CONTACT_DETAILS.phonePlaceholder}
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                          Available upon direct inquiry
                         </span>
                       )}
                     </dd>
@@ -244,7 +241,7 @@ export function ContactSection({ onDownloadResume }: ContactSectionProps) {
                           href={social.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2 rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-500/40 hover:text-sky-600 dark:border-slate-800 dark:text-slate-200 dark:hover:border-sky-400/40 dark:hover:text-sky-400"
+                          className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-500/40 hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-sky-400/40 dark:hover:text-sky-400"
                         >
                           <Icon className="h-4 w-4 text-sky-500" />
                           <span>{social.label}</span>
@@ -252,18 +249,16 @@ export function ContactSection({ onDownloadResume }: ContactSectionProps) {
                       );
                     }
                     return (
-                      <div
+                      <button
                         key={social.id}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-3 py-2.5 text-xs dark:border-slate-700 dark:bg-slate-900/60"
+                        type="button"
+                        onClick={() => onPendingSocial(social)}
+                        aria-label={`${social.label} profile`}
+                        className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-500/40 hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-sky-400/40 dark:hover:text-sky-400"
                       >
-                        <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300">
-                          <Icon className="h-3.5 w-3.5 text-sky-500" />
-                          {social.label}
-                        </span>
-                        <span className="font-mono text-[10px] text-slate-400">
-                          {social.placeholder}
-                        </span>
-                      </div>
+                        <Icon className="h-4 w-4 text-sky-500" />
+                        <span>{social.label}</span>
+                      </button>
                     );
                   })}
                 </div>
@@ -272,22 +267,22 @@ export function ContactSection({ onDownloadResume }: ContactSectionProps) {
 
             {/* Dedicated Resume card */}
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0D1526]">
-              <div className="flex items-center justify-between gap-4">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     Curriculum Vitae
                   </h3>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Download PDF copy at <code className="font-mono">/Imran_Uddin_CV.pdf</code>
+                    Download PDF copy (<code className="font-mono">Imran_Uddin_CV.pdf</code>)
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onDownloadResume}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Download</span>
+                  <span>Download Resume</span>
                 </button>
               </div>
             </div>
@@ -297,7 +292,7 @@ export function ContactSection({ onDownloadResume }: ContactSectionProps) {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.4, delay: 0.08 }}
             className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0D1526] sm:p-8 lg:col-span-7"
           >
