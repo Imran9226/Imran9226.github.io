@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { FileText, FolderOpen, X } from 'lucide-react';
 import { SITE_META } from '../data/portfolio';
 
@@ -8,8 +8,11 @@ interface ResumeModalProps {
 }
 
 export function ResumeModal({ open, onClose }: ResumeModalProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!open) return;
+    closeButtonRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
@@ -36,6 +39,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <FileText className="h-5 w-5" />
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             aria-label="Close resume notice"

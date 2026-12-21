@@ -13,16 +13,22 @@ export function ExperienceSection() {
           <p className="font-mono text-xs font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-400">
             Professional Experience
           </p>
-          <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-[2rem]">
             Career Timeline &amp; Technical Responsibilities
           </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-400">
             Progressive experience supporting end-user computing, retail branch infrastructure, networking, CCTV surveillance, and IT operations.
           </p>
         </div>
 
-        {/* Vertical Timeline */}
-        <div className="relative mt-12 space-y-8 before:absolute before:top-3 before:bottom-3 before:left-4 before:w-px before:bg-slate-200 dark:before:bg-slate-800 sm:before:left-6">
+        {/* Polished Vertical Timeline */}
+        <div className="relative mt-12 space-y-8 sm:space-y-10">
+          {/* Continuous gradient spine */}
+          <div
+            aria-hidden="true"
+            className="absolute top-6 bottom-6 left-4 w-0.5 bg-gradient-to-b from-sky-500 via-sky-500/40 to-slate-200 dark:to-slate-800 sm:left-5"
+          />
+
           {EXPERIENCES.map((exp, index) => (
             <motion.article
               key={exp.id}
@@ -32,62 +38,68 @@ export function ExperienceSection() {
               transition={{ duration: 0.4, delay: index * 0.08 }}
               className="relative pl-12 sm:pl-16"
             >
-              {/* Timeline marker */}
+              {/* Timeline node indicator */}
               <div
                 aria-hidden="true"
-                className={`absolute top-6 left-1.5 flex h-5 w-5 items-center justify-center rounded-full border-2 sm:left-3.5 ${
+                className={`absolute top-6 left-0 flex h-8 w-8 items-center justify-center rounded-full border-2 font-mono text-[11px] font-bold shadow-xs sm:left-0.5 sm:h-9 sm:w-9 ${
                   exp.current
-                    ? 'border-sky-500 bg-sky-500/20 dark:border-sky-400 dark:bg-sky-400/20'
-                    : 'border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900'
+                    ? 'border-sky-500 bg-sky-500 text-white ring-4 ring-sky-500/15 dark:border-sky-400 dark:bg-sky-400 dark:text-slate-950 dark:ring-sky-400/15'
+                    : 'border-slate-300 bg-white text-slate-600 dark:border-slate-700 dark:bg-[#0D1526] dark:text-slate-300'
                 }`}
               >
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    exp.current ? 'bg-sky-500 dark:bg-sky-400' : 'bg-slate-400 dark:bg-slate-600'
-                  }`}
-                />
+                {String(index + 1).padStart(2, '0')}
               </div>
 
-              <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all hover:border-slate-300 dark:border-slate-800 dark:bg-[#0D1526] dark:hover:border-slate-700 sm:p-8">
-                <div className="flex flex-wrap items-start justify-between gap-4">
+              <div
+                className={`rounded-2xl border bg-white p-6 shadow-xs transition-all hover:shadow-md dark:bg-[#0D1526] sm:p-8 ${
+                  exp.current
+                    ? 'border-sky-500/35 ring-1 ring-sky-500/10 hover:border-sky-500/50 dark:border-sky-400/30 dark:hover:border-sky-400/45'
+                    : 'border-slate-200/90 hover:border-slate-300 dark:border-slate-800 dark:hover:border-slate-700'
+                }`}
+              >
+                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div>
                     <div className="flex flex-wrap items-center gap-2.5">
                       <h3 className="text-lg font-bold text-slate-900 dark:text-white sm:text-xl">
                         {exp.role}
                       </h3>
                       {exp.current && (
-                        <span className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300">
+                          <span className="h-1.5 w-1.5 rounded-full bg-sky-500 dark:bg-sky-400" />
                           Current Role
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 flex items-center gap-2 text-sm font-semibold text-sky-600 dark:text-sky-400">
-                      <Briefcase className="h-4 w-4 shrink-0" />
+                    <p className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-sky-600 dark:text-sky-400">
+                      <Briefcase className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{exp.company}</span>
                     </p>
                   </div>
 
-                  <div className="flex flex-col gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 sm:items-end">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1 font-mono text-slate-700 dark:bg-slate-800/80 dark:text-slate-300">
-                      <Calendar className="h-3.5 w-3.5 text-sky-500" />
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 sm:flex-col sm:items-end sm:gap-1.5">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-1.5 font-mono text-slate-700 dark:bg-slate-800/85 dark:text-slate-200">
+                      <Calendar className="h-3.5 w-3.5 text-sky-500" aria-hidden="true" />
                       {exp.duration}
                     </span>
                     {exp.location && (
                       <span className="inline-flex items-center gap-1.5 px-1">
-                        <MapPin className="h-3.5 w-3.5 text-slate-400" />
+                        <MapPin className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
                         {exp.location}
                       </span>
                     )}
                   </div>
                 </div>
 
-                <ul className="mt-6 grid gap-2.5 border-t border-slate-100 pt-5 dark:border-slate-800/80 sm:grid-cols-2">
+                <ul className="mt-6 grid gap-x-6 gap-y-2.5 border-t border-slate-100 pt-5 dark:border-slate-800/80 md:grid-cols-2">
                   {exp.responsibilities.map((item) => (
                     <li
                       key={item}
                       className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sky-500/85 dark:text-sky-400/85" />
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-sky-500/85 dark:text-sky-400/85"
+                        aria-hidden="true"
+                      />
                       <span>{item}</span>
                     </li>
                   ))}

@@ -179,8 +179,11 @@ export function HeroSection({ onDownloadResume, onPendingSocial }: HeroSectionPr
                     <img
                       src={profileImageUrl}
                       alt={`${SITE_META.name}, ${SITE_META.shortRole}`}
+                      width={112}
+                      height={112}
                       loading="eager"
                       decoding="async"
+                      fetchPriority="high"
                       onError={() => setImageFailed(true)}
                       className="h-full w-full object-cover object-top"
                     />
@@ -200,9 +203,9 @@ export function HeroSection({ onDownloadResume, onPendingSocial }: HeroSectionPr
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>Enterprise IT Support</span>
                   </div>
-                  <h2 className="mt-2.5 text-xl font-bold text-slate-900 dark:text-white">
+                  <p className="mt-2.5 text-xl font-bold text-slate-900 dark:text-white">
                     {SITE_META.name}
-                  </h2>
+                  </p>
                   <p className="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-300">
                     Executive – IT
                   </p>

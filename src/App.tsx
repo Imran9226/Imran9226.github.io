@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Info, X } from 'lucide-react';
 import { Navbar } from './components/Navbar';
@@ -11,9 +11,14 @@ import { EducationSection } from './components/EducationSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
-import { ResumeModal } from './components/ResumeModal';
-import { NotFoundPage } from './components/NotFoundPage';
 import { SITE_META, type SocialLinkItem } from './data/portfolio';
+
+const ResumeModal = lazy(() =>
+  import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
+const NotFoundPage = lazy(() =>
+  import('./components/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 type Theme = 'dark' | 'light';
 
@@ -125,7 +130,9 @@ export default function App() {
   if (isNotFound) {
     return (
       <MotionConfig reducedMotion="user">
-        <NotFoundPage onReturnHome={handleReturnHome} />
+        <Suspense fallback={null}>
+          <NotFoundPage onReturnHome={handleReturnHome} />
+        </Suspense>
       </MotionConfig>
     );
   }
@@ -164,7 +171,9 @@ export default function App() {
 
         <Footer onPendingSocial={handlePendingSocial} />
         <BackToTop />
-        <ResumeModal open={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
+        <Suspense fallback={null}>
+          <ResumeModal open={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
+        </Suspense>
 
         {socialNotice && (
           <div

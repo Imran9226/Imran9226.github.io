@@ -5,6 +5,7 @@
  */
 export const PROFILE_CONFIG = {
   profileImagePath: 'images/imran-uddin.jpg',
+  aboutImagePath: 'images/server-room-ops.jpg',
   cvFilePath: 'Imran_Uddin_CV.pdf',
   email: 'Imranuddin226@gmail.com',
   phone: '01321137113',
@@ -81,6 +82,7 @@ export const SITE_META = {
   shortRole: 'IT Support Engineer',
   location: 'Dhaka, Bangladesh',
   profileImagePath: PROFILE_CONFIG.profileImagePath,
+  aboutImagePath: PROFILE_CONFIG.aboutImagePath,
   cvPath: PROFILE_CONFIG.cvFilePath,
   availabilityText: 'Availability: Confirm via direct inquiry',
   heroHeading: 'Keeping IT Infrastructure Reliable, Secure & Connected.',

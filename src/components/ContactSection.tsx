@@ -2,7 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
+  Copy,
   Download,
   Info,
   Mail,
@@ -42,9 +44,21 @@ const INITIAL_FORM: FormState = {
 export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSectionProps) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [submitting, setSubmitting] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>({ type: 'idle' });
 
   const endpoint = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim();
+
+  const handleCopyEmail = async () => {
+    if (!CONTACT_DETAILS.email) return;
+    try {
+      await navigator.clipboard.writeText(CONTACT_DETAILS.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -71,6 +85,19 @@ export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSec
     }
 
     if (!endpoint) {
+      if (CONTACT_DETAILS.email) {
+        const mailtoSubject = encodeURIComponent(subject);
+        const mailtoBody = encodeURIComponent(
+          `From: ${name} (${email})\n\n${message}`
+        );
+        window.location.href = `mailto:${CONTACT_DETAILS.email}?subject=${mailtoSubject}&body=${mailtoBody}`;
+        setStatus({
+          type: 'success',
+          message: `Opened your default email client addressed to ${CONTACT_DETAILS.email}.`,
+        });
+        return;
+      }
+
       setStatus({
         type: 'needs-integration',
         message:
@@ -121,10 +148,10 @@ export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSec
           <p className="font-mono text-xs font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-400">
             Contact
           </p>
-          <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-[2rem]">
             Get in Touch
           </h2>
-          <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
+          <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-400">
             Available for discussions regarding IT Support Engineer roles, enterprise infrastructure support, and technical opportunities.
           </p>
         </div>
@@ -179,18 +206,38 @@ export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSec
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:bg-sky-400/10 dark:text-sky-400">
                     <Mail className="h-4.5 w-4.5" />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">
                       Email
                     </dt>
-                    <dd className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-white">
+                    <dd className="mt-0.5 flex flex-wrap items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
                       {CONTACT_DETAILS.email ? (
-                        <a
-                          href={`mailto:${CONTACT_DETAILS.email}`}
-                          className="hover:text-sky-600 dark:hover:text-sky-400"
-                        >
-                          {CONTACT_DETAILS.email}
-                        </a>
+                        <>
+                          <a
+                            href={`mailto:${CONTACT_DETAILS.email}`}
+                            className="break-all hover:text-sky-600 dark:hover:text-sky-400"
+                          >
+                            {CONTACT_DETAILS.email}
+                          </a>
+                          <button
+                            type="button"
+                            onClick={handleCopyEmail}
+                            aria-label="Copy email address"
+                            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600 transition-colors hover:border-sky-500/40 hover:text-sky-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-sky-400"
+                          >
+                            {copiedEmail ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-500" aria-hidden="true" />
+                                <span>Copied</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" aria-hidden="true" />
+                                <span>Copy</span>
+                              </>
+                            )}
+                          </button>
+                        </>
                       ) : (
                         <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                           Available upon direct inquiry
@@ -302,29 +349,46 @@ export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSec
               </h3>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium ${
-                  endpoint
+                  endpoint || CONTACT_DETAILS.email
                     ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                     : 'bg-amber-500/10 text-amber-800 dark:text-amber-300'
                 }`}
               >
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    endpoint ? 'bg-emerald-500' : 'bg-amber-500'
+                    endpoint || CONTACT_DETAILS.email ? 'bg-emerald-500' : 'bg-amber-500'
                   }`}
                 />
-                {endpoint ? 'Endpoint Configured' : 'Integration Required'}
+                {endpoint
+                  ? 'Endpoint Configured'
+                  : CONTACT_DETAILS.email
+                    ? 'Direct Email Ready'
+                    : 'Integration Required'}
               </span>
             </div>
 
             {!endpoint && (
               <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-sky-200/80 bg-sky-50/70 p-3.5 text-xs leading-relaxed text-sky-900 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-200">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
                 <p>
-                  This form validates fields client-side and requires a backend or third-party form endpoint (such as Formspree, Web3Forms, or EmailJS via{' '}
-                  <code className="rounded bg-sky-100 px-1 py-0.5 font-mono text-[11px] dark:bg-slate-800">
-                    VITE_CONTACT_ENDPOINT
-                  </code>
-                  ) to deliver emails.
+                  {CONTACT_DETAILS.email ? (
+                    <>
+                      Submitting opens your default email app pre-filled for{' '}
+                      <span className="font-semibold">{CONTACT_DETAILS.email}</span> (or configure{' '}
+                      <code className="rounded bg-sky-100 px-1 py-0.5 font-mono text-[11px] dark:bg-slate-800">
+                        VITE_CONTACT_ENDPOINT
+                      </code>{' '}
+                      for direct web delivery).
+                    </>
+                  ) : (
+                    <>
+                      This form validates fields client-side and requires a backend or third-party form endpoint via{' '}
+                      <code className="rounded bg-sky-100 px-1 py-0.5 font-mono text-[11px] dark:bg-slate-800">
+                        VITE_CONTACT_ENDPOINT
+                      </code>{' '}
+                      to deliver emails.
+                    </>
+                  )}
                 </p>
               </div>
             )}
@@ -434,7 +498,15 @@ export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSec
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-all hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 sm:w-auto"
               >
                 <Send className="h-4 w-4" />
-                <span>{submitting ? 'Sending...' : 'Send Message'}</span>
+                <span>
+                  {submitting
+                    ? 'Sending...'
+                    : endpoint
+                      ? 'Send Message'
+                      : CONTACT_DETAILS.email
+                        ? 'Send via Email App'
+                        : 'Send Message'}
+                </span>
               </button>
             </form>
           </motion.div>

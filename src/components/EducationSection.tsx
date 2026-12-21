@@ -13,7 +13,7 @@ export function EducationSection() {
           <p className="font-mono text-xs font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-400">
             Academic Background &amp; Learning
           </p>
-          <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+          <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-[2rem]">
             Education &amp; Professional Development
           </h2>
         </div>

@@ -23,10 +23,10 @@ export function SkillsSection() {
             <p className="font-mono text-xs font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-400">
               Technical Competencies
             </p>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl lg:text-[2rem]">
               Core IT Infrastructure &amp; Support Capabilities
             </h2>
-            <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
+            <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-400">
               Organized across end-user support, networking, Windows administration, surveillance hardware, and SQL Server fundamentals.
             </p>
           </div>
