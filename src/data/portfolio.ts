@@ -10,7 +10,7 @@ export const PROFILE_CONFIG = {
   email: 'Imranuddin226@gmail.com',
   phone: '01321137113',
   linkedinUrl: 'https://www.linkedin.com/in/imran-uddin-99845613a/',
-  githubUrl: '',
+  githubUrl: 'https://github.com/Imran9226',
 } as const;
 
 export interface SocialLinkItem {

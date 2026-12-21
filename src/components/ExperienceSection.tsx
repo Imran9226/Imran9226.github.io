@@ -32,10 +32,10 @@ export function ExperienceSection() {
           {EXPERIENCES.map((exp, index) => (
             <motion.article
               key={exp.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
+              viewport={{ once: true, amount: 0.01 }}
+              transition={{ duration: 0.22, delay: index * 0.04 }}
               className="relative pl-12 sm:pl-16"
             >
               {/* Timeline node indicator */}

@@ -32,17 +32,17 @@ export function EducationSection() {
               {EDUCATION.map((item, idx) => (
                 <motion.div
                   key={item.id}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.35, delay: idx * 0.06 }}
+                  viewport={{ once: true, amount: 0.01 }}
+                  transition={{ duration: 0.22, delay: idx * 0.03 }}
                   className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-colors hover:border-sky-500/40 dark:border-slate-800 dark:bg-[#0F172A]/85 dark:hover:border-sky-400/35"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                  <div className="flex items-start justify-between gap-3">
+                    <h4 className="min-w-0 flex-1 text-base font-bold text-slate-900 dark:text-white">
                       {item.degree}
                     </h4>
-                    <span className="rounded-lg bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700">
+                    <span className="shrink-0 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 font-mono text-xs font-medium text-slate-700 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700">
                       {item.period}
                     </span>
                   </div>

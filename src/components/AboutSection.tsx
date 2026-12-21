@@ -26,10 +26,10 @@ export function AboutSection() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.01 }}
+          transition={{ duration: 0.22 }}
           className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12"
         >
           {/* Left column: Narrative introduction */}
@@ -124,10 +124,10 @@ export function AboutSection() {
             return (
               <motion.div
                 key={pillar.title}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.35, delay: index * 0.06 }}
+                viewport={{ once: true, amount: 0.01 }}
+                transition={{ duration: 0.22, delay: Math.min(index * 0.03, 0.09) }}
                 className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-colors hover:border-sky-500/40 dark:border-slate-800 dark:bg-[#0F172A]/80 dark:hover:border-sky-400/35"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-600 dark:bg-sky-400/10 dark:text-sky-400">

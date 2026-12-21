@@ -456,7 +456,7 @@ export function ProjectIllustration({ projectId }: ProjectIllustrationProps) {
 
           {/* Network sync lines */}
           <path
-            d="M126 78H198M248 78H298"
+            d="M126 78H174M248 78H288"
             className="stroke-sky-500/60 dark:stroke-sky-400/55"
             strokeWidth="1.75"
             strokeLinecap="round"
@@ -531,18 +531,19 @@ export function ProjectIllustration({ projectId }: ProjectIllustrationProps) {
           </g>
 
           {/* Attendance System Target */}
-          <g transform="translate(298 46)">
+          <g transform="translate(288 46)">
             <rect
-              width="98"
+              width="112"
               height="64"
               rx="9"
               className="fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-700"
               strokeWidth="1.5"
             />
-            <circle cx="18" cy="22" r="4" className="fill-emerald-500" />
+            <circle cx="19" cy="22" r="3.5" className="fill-emerald-500" />
             <text
-              x="29"
-              y="25.5"
+              x="61"
+              y="25"
+              textAnchor="middle"
               className="fill-slate-700 dark:fill-slate-200"
               fontSize="9"
               fontFamily="JetBrains Mono, monospace"
@@ -551,13 +552,14 @@ export function ProjectIllustration({ projectId }: ProjectIllustrationProps) {
               ATTENDANCE
             </text>
             <text
-              x="14"
-              y="46"
+              x="56"
+              y="45.5"
+              textAnchor="middle"
               className="fill-slate-500 dark:fill-slate-400"
-              fontSize="8.5"
+              fontSize="8"
               fontFamily="JetBrains Mono, monospace"
             >
-              DEVICE &amp; LOG OPS
+              DEVICE &amp; LOGS
             </text>
           </g>
         </svg>

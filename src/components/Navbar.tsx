@@ -23,28 +23,58 @@ export function Navbar({ theme, onToggleTheme, onDownloadResume }: NavbarProps) 
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['top', ...NAV_LINKS.map((link) => link.href.slice(1))];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    const sections = NAV_LINKS.map((link) => ({
+      href: link.href,
+      el: document.getElementById(link.href.slice(1)),
+    })).filter((item): item is { href: (typeof NAV_LINKS)[number]['href']; el: HTMLElement } => item.el !== null);
 
-    if (elements.length === 0) return;
+    if (sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]) {
-          const id = visible[0].target.id;
-          setActiveSection(id === 'top' ? '' : `#${id}`);
+    let rafId = 0;
+
+    const updateActive = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const triggerY = Math.min(window.innerHeight * 0.3, 240);
+
+      // At very top before About section enters trigger line, clear highlight
+      const firstRect = sections[0].el.getBoundingClientRect();
+      if (scrollY < 40 || firstRect.top > triggerY + 80) {
+        setActiveSection('');
+        return;
+      }
+
+      // If scrolled to the very bottom, highlight Contact
+      const atBottom =
+        window.innerHeight + scrollY >= document.documentElement.scrollHeight - 16;
+      if (atBottom) {
+        setActiveSection(sections[sections.length - 1].href);
+        return;
+      }
+
+      let current: string = '';
+      for (const section of sections) {
+        const rect = section.el.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = section.href;
         }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
-    );
+      }
+      setActiveSection(current);
+    };
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {

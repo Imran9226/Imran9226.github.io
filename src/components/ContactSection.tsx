@@ -159,10 +159,10 @@ export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSec
         <div className="mt-12 grid gap-8 lg:grid-cols-12">
           {/* Contact Details Panel */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.4 }}
+            viewport={{ once: true, amount: 0.01 }}
+            transition={{ duration: 0.22 }}
             className="space-y-6 lg:col-span-5"
           >
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0D1526] sm:p-7">
@@ -337,10 +337,10 @@ export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSec
 
           {/* Contact Form Panel */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.4, delay: 0.08 }}
+            viewport={{ once: true, amount: 0.01 }}
+            transition={{ duration: 0.22, delay: 0.03 }}
             className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-[#0D1526] sm:p-8 lg:col-span-7"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -367,31 +367,21 @@ export function ContactSection({ onDownloadResume, onPendingSocial }: ContactSec
               </span>
             </div>
 
-            {!endpoint && (
-              <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-sky-200/80 bg-sky-50/70 p-3.5 text-xs leading-relaxed text-sky-900 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-200">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
-                <p>
-                  {CONTACT_DETAILS.email ? (
-                    <>
-                      Submitting opens your default email app pre-filled for{' '}
-                      <span className="font-semibold">{CONTACT_DETAILS.email}</span> (or configure{' '}
-                      <code className="rounded bg-sky-100 px-1 py-0.5 font-mono text-[11px] dark:bg-slate-800">
-                        VITE_CONTACT_ENDPOINT
-                      </code>{' '}
-                      for direct web delivery).
-                    </>
-                  ) : (
-                    <>
-                      This form validates fields client-side and requires a backend or third-party form endpoint via{' '}
-                      <code className="rounded bg-sky-100 px-1 py-0.5 font-mono text-[11px] dark:bg-slate-800">
-                        VITE_CONTACT_ENDPOINT
-                      </code>{' '}
-                      to deliver emails.
-                    </>
-                  )}
-                </p>
-              </div>
-            )}
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-sky-200/80 bg-sky-50/70 p-3.5 text-xs leading-relaxed text-sky-900 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-200">
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" aria-hidden="true" />
+              <p>
+                {endpoint ? (
+                  "Send a message directly and I'll get back to you as soon as possible."
+                ) : CONTACT_DETAILS.email ? (
+                  <>
+                    Submitting opens your default email app pre-filled for{' '}
+                    <span className="font-semibold">{CONTACT_DETAILS.email}</span>.
+                  </>
+                ) : (
+                  'Please use the contact details on this page to reach out directly.'
+                )}
+              </p>
+            </div>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
